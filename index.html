@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My AI Chatbot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+
+  <main class="app-shell">
+    <section class="chat-card" aria-label="My AI Chatbot">
+      <!-- Header -->
+      <header class="chat-header">
+        <div class="brand-group">
+          <div class="bot-avatar bot-avatar-lg" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z" />
+              <path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1 class="app-title">My AI Chatbot</h1>
+            <p class="app-status" id="statusIndicator">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="statusText">Online &bull; Ready to help</span>
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="clearChatBtn"
+          class="clear-btn"
+          title="Clear conversation"
+          aria-label="Clear Chat"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 6h18" />
+            <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" />
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+          </svg>
+          <span>Clear Chat</span>
+        </button>
+      </header>
+
+      <!-- Scrollable Messages Area -->
+      <div
+        id="chatMessages"
+        class="chat-messages"
+        role="log"
+        aria-live="polite"
+        aria-relevant="additions"
+      ></div>
+
+      <!-- Composer -->
+      <footer class="chat-composer">
+        <div id="errorBanner" class="error-banner" role="alert" hidden>
+          <div class="error-banner-content">
+            <svg class="error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            <span id="errorBannerText"></span>
+          </div>
+          <button type="button" id="dismissErrorBtn" class="error-dismiss" aria-label="Dismiss error">
+            &times;
+          </button>
+        </div>
+
+        <form id="chatForm" class="composer-form" novalidate>
+          <div class="input-wrapper">
+            <label for="messageInput" class="sr-only">Type your question</label>
+            <textarea
+              id="messageInput"
+              class="message-input"
+              rows="1"
+              placeholder="Ask me anything..."
+              maxlength="8000"
+              autocomplete="off"
+            ></textarea>
+            <button
+              type="submit"
+              id="sendBtn"
+              class="send-btn"
+              aria-label="Send message"
+              title="Send message (Enter)"
+              disabled
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13" />
+                <polygon points="22 2 15 22 11 13 2 9 22 2" />
+              </svg>
+            </button>
+          </div>
+          <p class="composer-hint">Press <kbd>Enter</kbd> to send &bull; <kbd>Shift</kbd> + <kbd>Enter</kbd> for a new line</p>
+        </form>
+      </footer>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

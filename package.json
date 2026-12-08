@@ -1,0 +1,27 @@
+{
+  "name": "my-ai-chatbot",
+  "version": "1.0.0",
+  "description": "My AI Chatbot - A modern pink & white AI chatbot powered by Node.js, Express, and Google Gemini.",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "gemini",
+    "chatbot",
+    "ai",
+    "express",
+    "google-genai"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@google/genai": ">=1.0.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
